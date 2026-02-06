@@ -1,0 +1,15 @@
+{# define background color before the tag #}
+{% if memory.strength > 0.75 %}
+    {% set bg_color = "#1f3c88" %}
+{% elif memory.strength > 0.45 %}
+    {% set bg_color = "#f4e04d" %}
+{% elif memory.strength > 0.2 %}
+    {% set bg_color = "#b0b0b0" %}
+{% else %}
+    {% set bg_color = "#f5f5f5" %}
+{% endif %}
+
+<a href="/touch/{{ memory.id }}" class="memory"
+   style="opacity: {{ memory.strength }}; filter: blur({{ (1 - memory.strength) * 5 }}px); background-color: {{ bg_color }};">
+   {{ memory.content }}
+</a>

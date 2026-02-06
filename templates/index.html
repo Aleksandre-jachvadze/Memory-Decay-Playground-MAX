@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Memory Decay Playground MAX</h1>
+
+<form method="POST">
+    <textarea name="content" placeholder="ახალი იდეა..."></textarea>
+    <button>დამახსოვრება</button>
+</form>
+
+<div class="memories">
+    {% for memory in memories %}
+        {% include 'memory_card.html' %}
+    {% endfor %}
+</div>
+
+{% endblock %}
